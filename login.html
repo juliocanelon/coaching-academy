@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Entrar · Storytelling Academy</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="login-page">
+  <form class="card login" id="f">
+    <span class="mark">¶</span>
+    <h1>Storytelling Academy</h1>
+    <p class="muted ui">Acceso privado</p>
+    <label class="ui">Usuario<input name="user" autocomplete="username" required autofocus></label>
+    <label class="ui">Clave<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit">Entrar</button>
+    <p class="ui err" id="err" role="alert"></p>
+  </form>
+  <script>
+    document.getElementById("f").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target), btn = e.target.querySelector("button"), err = document.getElementById("err");
+      btn.disabled = true; err.textContent = "";
+      try {
+        const r = await fetch("/api/login", { method: "POST", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ user: fd.get("user"), password: fd.get("password") }) });
+        if (r.ok) return location.replace("/");
+        err.textContent = (await r.json().catch(() => ({}))).error || "No se pudo entrar";
+      } catch { err.textContent = "Sin conexión"; }
+      btn.disabled = false;
+    });
+  </script>
+</body>
+</html>
