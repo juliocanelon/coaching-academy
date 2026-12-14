@@ -1,5 +1,5 @@
 -- Referencia: la API crea estas tablas sola la primera vez (lib/db.js).
-CREATE TABLE IF NOT EXISTS practices (
+CREATE TABLE IF NOT EXISTS st_practices (
   id           BIGSERIAL PRIMARY KEY,
   created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
   kind         TEXT NOT NULL DEFAULT 'escenario',   -- escenario | real | ejercicio
@@ -12,9 +12,9 @@ CREATE TABLE IF NOT EXISTS practices (
   lesson       TEXT,
   duration_sec INTEGER
 );
-CREATE INDEX IF NOT EXISTS practices_created_at_idx ON practices (created_at DESC);
+CREATE INDEX IF NOT EXISTS st_practices_created_at_idx ON st_practices (created_at DESC);
 
-CREATE TABLE IF NOT EXISTS plan_weeks (
+CREATE TABLE IF NOT EXISTS st_plan_weeks (
   week    INTEGER PRIMARY KEY CHECK (week BETWEEN 1 AND 52),
   done    BOOLEAN NOT NULL DEFAULT false,
   done_at TIMESTAMPTZ,

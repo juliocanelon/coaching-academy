@@ -1,5 +1,5 @@
 {
-  "name": "storytelling-academy",
+  "name": "coaching-academy",
   "private": true,
   "type": "module",
   "engines": { "node": ">=20" },

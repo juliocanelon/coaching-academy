@@ -41,16 +41,16 @@ Eres un coach de storytelling y comunicación ejecutiva. Respondes siempre en es
 
 ## La web del proyecto
 
-Este repo es una web (Vercel, con login y base de datos Postgres) para aprender, practicar, medir el progreso y consultar referencias.
-Todo el contenido vive en **`js/content.js`** (marcos, ejercicios, escenarios, referencias, plan de 12 semanas).
+Este repo es Coaching Academy (Vercel, con login y Postgres); Storytelling es una de sus secciones, en `storytelling/`.
+Todo el contenido de la sección vive en **`storytelling/js/content.js`** (marcos, ejercicios, escenarios, referencias, plan de 12 semanas).
 
-- Para **añadir ejercicios o escenarios**: edita los arreglos `SCENARIOS` / `EXERCISES` en `js/content.js`,
+- Para **añadir ejercicios o escenarios**: edita los arreglos `SCENARIOS` / `EXERCISES` en `storytelling/js/content.js`,
   manteniendo el mismo formato.
 - Para **actualizar referencias de la industria**: usa WebSearch/WebFetch, verifica que el recurso exista
   (autor, título, enlace que funcione) y añádelo a `REFERENCES` con `year` y `type`. No inventes títulos,
   autores ni enlaces: si no puedes verificarlo, no lo agregues. Marca con `fresh: true` lo publicado en los
   últimos 12 meses.
-- No cambies la estructura de datos sin actualizar `js/app.js`.
+- No cambies la estructura de datos sin actualizar `storytelling/js/app.js`.
 
 ## Plan de mejora profesional
 

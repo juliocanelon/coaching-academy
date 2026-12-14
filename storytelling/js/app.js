@@ -1,4 +1,4 @@
-// Lógica de la web. Contenido en content.js; datos en la API (/api/practices, /api/plan).
+// Sección Storytelling. Contenido en content.js; datos en /api/storytelling/practices y /api/storytelling/plan.
 const $ = (sel, el = document) => el.querySelector(sel);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fwById = (id) => FRAMEWORKS.find((f) => f.id === id);
@@ -23,7 +23,7 @@ async function api(path, opts = {}) {
 const state = { practices: [], plan: {}, loaded: false, error: null };
 async function loadData() {
   try {
-    const [p, plan] = await Promise.all([api("/api/practices"), api("/api/plan")]);
+    const [p, plan] = await Promise.all([api("/api/storytelling/practices"), api("/api/storytelling/plan")]);
     state.practices = p;
     state.plan = Object.fromEntries(plan.map((w) => [w.week, w.done]));
     state.error = null;
@@ -76,7 +76,7 @@ function renderPlan() {
     cb.addEventListener("change", async () => {
       cb.disabled = true;
       try {
-        await api("/api/plan", { method: "PUT", body: JSON.stringify({ week: +cb.dataset.week, done: cb.checked }) });
+        await api("/api/storytelling/plan", { method: "PUT", body: JSON.stringify({ week: +cb.dataset.week, done: cb.checked }) });
         state.plan[cb.dataset.week] = cb.checked;
       } catch (e) { toast(e.message); }
       renderPlan();
@@ -219,7 +219,7 @@ function openScenario(id) {
     if (!ta.value.trim()) return toast("Escribe tu versión antes de guardar");
     saveBtn.disabled = true;
     try {
-      const row = await api("/api/practices", { method: "POST", body: JSON.stringify({
+      const row = await api("/api/storytelling/practices", { method: "POST", body: JSON.stringify({
         kind: isReal ? "real" : "escenario", scenario_id: s.id, ...meta(), text: ta.value.trim(),
         scores: scores(), lesson: $("#lesson").value.trim(), duration_sec: elapsed ?? undefined }) });
       state.practices.unshift(row);
@@ -379,7 +379,7 @@ function renderJournal() {
   $("#diario").querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", async () => {
     if (!b.dataset.confirm) { b.dataset.confirm = "1"; b.textContent = "¿Seguro?"; return; }
     try {
-      await api(`/api/practices?id=${b.dataset.del}`, { method: "DELETE" });
+      await api(`/api/storytelling/practices?id=${b.dataset.del}`, { method: "DELETE" });
       state.practices = state.practices.filter((p) => String(p.id) !== b.dataset.del);
       renderJournal();
     } catch (e) { toast(e.message); }
@@ -389,7 +389,7 @@ function renderJournal() {
     let ok = 0;
     for (const e of local.slice().reverse()) {
       try {
-        state.practices.unshift(await api("/api/practices", { method: "POST", body: JSON.stringify({
+        state.practices.unshift(await api("/api/storytelling/practices", { method: "POST", body: JSON.stringify({
           kind: "escenario", scenario_id: e.scenario, title: e.title, framework: e.fw, text: e.text,
           scores: e.scores, lesson: e.lesson, created_at: e.date }) }));
         ok++;

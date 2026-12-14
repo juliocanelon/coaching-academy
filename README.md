@@ -1,7 +1,10 @@
-# Storytelling Academy
+# Coaching Academy
 
-Web personal para aprender, practicar y medir el progreso en storytelling y comunicación ejecutiva,
-pensada para líderes técnicos.
+Web personal de desarrollo profesional para un líder técnico, organizada por secciones.
+
+## Secciones
+
+### Storytelling (`/storytelling/`)
 
 - **Aprender**: 8 marcos (BLUF, SCQA, ABT, STAR, Duarte, Story Spine, Golden Circle, datos) con ejemplos.
 - **Practicar**: escenarios con cronómetro y rúbrica de 6 criterios; registro de situaciones reales.

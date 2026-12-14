@@ -3,41 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Storytelling para líderes técnicos</title>
+  <title>Coaching Academy</title>
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-  <header class="top">
+  <header class="top home-top">
     <div class="brand">
-      <span class="mark">¶</span>
+      <span class="mark">◆</span>
       <div>
-        <h1>Storytelling para líderes técnicos</h1>
-        <p class="sub">Aprender · Practicar · Referencias — plan de mejora profesional</p>
+        <h1>Coaching Academy</h1>
+        <p class="sub">Mi plan de mejora profesional como líder técnico</p>
       </div>
-    </div>
-    <nav id="tabs">
-      <button data-tab="plan" class="active">Plan</button>
-      <button data-tab="aprender">Aprender</button>
-      <button data-tab="practicar">Practicar</button>
-      <button data-tab="progreso">Progreso</button>
-      <button data-tab="diario">Diario</button>
-      <button data-tab="referencias">Referencias</button>
       <button class="btn logout" id="logout">Salir</button>
-    </nav>
+    </div>
   </header>
 
   <main>
-    <section id="plan" class="tab active"></section>
-    <section id="aprender" class="tab"></section>
-    <section id="practicar" class="tab"></section>
-    <section id="progreso" class="tab viz-root"></section>
-    <section id="diario" class="tab"></section>
-    <section id="referencias" class="tab"></section>
+    <section class="hero">
+      <h2>¿Qué quieres trabajar hoy?</h2>
+      <p class="lead">Cada sección tiene su teoría, su práctica y su registro de progreso.
+        Unos minutos al día, una práctica real por semana.</p>
+    </section>
+
+    <!-- Para agregar una sección: copia una tarjeta .section y apunta el botón a su carpeta. -->
+    <div class="sections">
+      <article class="card section">
+        <span class="section-icon">¶</span>
+        <h3>Storytelling</h3>
+        <p>Comunicar con claridad e impacto: marcos para ejecutivos, práctica con cronómetro y rúbrica,
+          plan de 12 semanas y referencias de la industria.</p>
+        <p class="ui muted section-stat" id="st-stat"></p>
+        <a class="btn primary" href="/storytelling/">Entrar a Storytelling →</a>
+      </article>
+
+      <article class="card section soon">
+        <span class="section-icon">+</span>
+        <h3>Próximamente</h3>
+        <p class="muted">Aquí irán las siguientes secciones del plan.</p>
+      </article>
+    </div>
   </main>
 
-  <footer>Tu progreso se guarda en tu base de datos privada. No escribas datos reales de clientes ni información confidencial del banco.</footer>
+  <footer>No escribas datos reales de clientes ni información confidencial del banco.</footer>
 
-  <script src="/js/content.js"></script>
-  <script src="/js/app.js"></script>
+  <script>
+    document.getElementById("logout").addEventListener("click", async () => {
+      await fetch("/api/logout", { method: "POST" }).catch(() => {});
+      location.replace("/login");
+    });
+    // Resumen rápido de Storytelling (si la base de datos responde).
+    fetch("/api/storytelling/practices").then((r) => r.ok ? r.json() : null).then((p) => {
+      if (!Array.isArray(p)) return;
+      const el = document.getElementById("st-stat");
+      if (!p.length) { el.textContent = "Aún no hay prácticas registradas."; return; }
+      const last = new Date(p[0].created_at).toLocaleDateString("es", { day: "numeric", month: "short" });
+      el.textContent = `${p.length} práctica${p.length > 1 ? "s" : ""} · última el ${last}`;
+    }).catch(() => {});
+  </script>
 </body>
 </html>

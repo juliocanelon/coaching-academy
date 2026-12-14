@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Storytelling · Coaching Academy</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="home-link ui" href="/">← Coaching Academy</a>
+    <div class="brand">
+      <span class="mark">¶</span>
+      <div>
+        <h1>Storytelling para líderes técnicos</h1>
+        <p class="sub">Aprender · Practicar · Referencias — plan de mejora profesional</p>
+      </div>
+    </div>
+    <nav id="tabs">
+      <button data-tab="plan" class="active">Plan</button>
+      <button data-tab="aprender">Aprender</button>
+      <button data-tab="practicar">Practicar</button>
+      <button data-tab="progreso">Progreso</button>
+      <button data-tab="diario">Diario</button>
+      <button data-tab="referencias">Referencias</button>
+      <button class="btn logout" id="logout">Salir</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="plan" class="tab active"></section>
+    <section id="aprender" class="tab"></section>
+    <section id="practicar" class="tab"></section>
+    <section id="progreso" class="tab viz-root"></section>
+    <section id="diario" class="tab"></section>
+    <section id="referencias" class="tab"></section>
+  </main>
+
+  <footer>Tu progreso se guarda en tu base de datos privada. No escribas datos reales de clientes ni información confidencial del banco.</footer>
+
+  <script src="/storytelling/js/content.js"></script>
+  <script src="/storytelling/js/app.js"></script>
+</body>
+</html>

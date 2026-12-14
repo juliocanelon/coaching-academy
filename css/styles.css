@@ -103,3 +103,20 @@ footer { text-align: center; color: var(--muted); font-family: system-ui, sans-s
 .viz-table th, .viz-table td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 760px) { .two { grid-template-columns: 1fr; } .crit { grid-template-columns: 110px 1fr 80px; } }
+
+/* Portada y navegación entre secciones */
+.home-link { display: inline-block; color: var(--muted); text-decoration: none; margin-bottom: 8px; }
+.home-link:hover { color: var(--ink); }
+.home-top { padding-bottom: 20px; }
+.home-top .brand { max-width: 1040px; margin: 0 auto; }
+.hero { margin: 12px 0 24px; }
+.hero h2 { font-size: 32px; }
+.sections { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+.section { display: flex; flex-direction: column; gap: 6px; padding: 26px; }
+.section h3 { font-size: 22px; }
+.section p { margin: 0; }
+.section .btn { align-self: flex-start; margin-top: auto; text-decoration: none; }
+.section-icon { font-size: 30px; color: var(--accent); line-height: 1; }
+.section-stat { min-height: 1.2em; margin: 6px 0 12px !important; }
+.section.soon { border-style: dashed; background: transparent; }
+.section.soon .section-icon { color: var(--muted); }

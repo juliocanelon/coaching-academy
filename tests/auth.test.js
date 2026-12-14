@@ -40,7 +40,7 @@ test("middleware: redirige sin sesión, 401 en API, deja pasar con sesión", asy
   const r = await middleware(req("/"));
   assert.equal(r.status, 302);
   assert.equal(new URL(r.headers.get("location")).pathname, "/login");
-  assert.equal((await middleware(req("/api/practices"))).status, 401);
+  assert.equal((await middleware(req("/api/storytelling/practices"))).status, 401);
   const cookie = "st_session=" + encodeURIComponent(await auth.createSession("juliocanelon"));
   const pass = await middleware(req("/", cookie));
   assert.equal(pass.headers.get("x-middleware-next"), "1");
@@ -49,6 +49,6 @@ test("middleware: redirige sin sesión, 401 en API, deja pasar con sesión", asy
 test("matcher excluye login y css", () => {
   const { config } = { config: { matcher: ["/((?!login|api/login|css/|favicon).*)"] } };
   const re = new RegExp("^" + config.matcher[0] + "$");
-  for (const p of ["/", "/index.html", "/js/app.js", "/api/practices"]) assert.ok(re.test(p), p);
+  for (const p of ["/", "/index.html", "/storytelling", "/storytelling/js/app.js", "/api/storytelling/practices"]) assert.ok(re.test(p), p);
   for (const p of ["/login", "/login.html", "/api/login", "/css/styles.css"]) assert.ok(!re.test(p), p);
 });
